@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 5 Area — Whiteboard Review</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1923;
+    --card: #162030;
+    --accent: #f5c842;
+    --accent2: #4ecdc4;
+    --accent3: #ff6b6b;
+    --text: #f0f4f8;
+    --muted: #8899aa;
+    --border: #1e3048;
+    --progress-bg: #1e3048;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    width: 100%;
+    background: var(--card);
+    border-bottom: 3px solid var(--accent);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  header h1 { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--accent); letter-spacing: 1px; }
+  header .meta { font-size: .85rem; color: var(--muted); }
+  .progress-wrap { width: 100%; max-width: 860px; padding: 18px 24px 0; }
+  .progress-label { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+  .progress-bar { background: var(--progress-bg); border-radius: 99px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 99px; transition: width .5s ease; }
+  main { width: 100%; max-width: 860px; padding: 24px; flex: 1; }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 40px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(78,205,196,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* Sub-question badge (Practice 1 / Practice 2) */
+  .sub-badge {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 4px;
+  }
+  .sub-badge.main  { background: var(--accent);  color: #111; }
+  .sub-badge.p1    { background: rgba(78,205,196,.2); color: var(--accent2); }
+  .sub-badge.p2    { background: rgba(255,107,107,.2); color: var(--accent3); }
+
+  .q-badge { display: inline-flex; align-items: center; gap: 10px; font-size: .75rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+  .q-num { background: var(--accent); color: #111; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: .9rem; }
+  .q-topic { color: var(--accent2); }
+  .q-skill { color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .5px; text-transform: none; margin-top: -4px; }
+  .question-text { font-size: 1.55rem; font-weight: 800; line-height: 1.35; color: var(--text); white-space: pre-line; }
+
+  /* ── RECTANGLE DIAGRAM ── */
+  .rect-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  /* Rotated width label on the left */
+  .width-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: .9rem;
+    white-space: nowrap;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rect-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .length-label {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: .9rem;
+  }
+  .rect-box {
+    border: 3px solid var(--accent2);
+    background: rgba(78,205,196,.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--accent2);
+    font-size: .9rem;
+  }
+
+  .visual-aid {
+    background: #0c1620;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .option { background: #0c1620; border: 2px solid var(--border); border-radius: 10px; padding: 12px 18px; font-size: 1rem; font-weight: 700; color: var(--text); cursor: default; }
+  .answer-box { background: linear-gradient(135deg, rgba(245,200,66,.12), rgba(78,205,196,.08)); border: 2px solid var(--accent); border-radius: 14px; padding: 18px 24px; display: none; animation: fadeIn .35s ease; }
+  .answer-box.show { display: block; }
+  .answer-box .answer-label { font-size: .7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .answer-box .answer-text { font-size: 1.1rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+  .teacher-note { background: rgba(255,107,107,.08); border-left: 4px solid var(--accent3); border-radius: 8px; padding: 12px 16px; font-size: .85rem; color: var(--muted); display: none; }
+  .teacher-note.show { display: block; }
+  .teacher-note strong { color: var(--accent3); }
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0 24px 24px; width: 100%; max-width: 860px; }
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  button { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .9rem; border: none; border-radius: 10px; padding: 12px 22px; cursor: pointer; transition: transform .1s, opacity .2s; }
+  button:active { transform: scale(.96); }
+  .btn-answer { background: var(--accent); color: #111; }
+  .btn-note { background: transparent; border: 2px solid var(--accent3); color: var(--accent3); }
+  .btn-prev { background: transparent; border: 2px solid var(--border); color: var(--muted); }
+  .btn-next { background: var(--accent2); color: #111; }
+  button:disabled { opacity: .3; cursor: not-allowed; }
+  .q-counter { font-size: .85rem; color: var(--muted); font-weight: 700; }
+  .overview-bar { width: 100%; max-width: 860px; padding: 0 24px 24px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .dot { width: 30px; height: 30px; border-radius: 8px; background: var(--progress-bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 800; color: var(--muted); cursor: pointer; transition: background .2s, border-color .2s; }
+  .dot.active { background: var(--accent); border-color: var(--accent); color: #111; }
+  .dot.visited { border-color: var(--accent2); color: var(--accent2); }
+  .dot.is-main { border-color: rgba(245,200,66,.4); }
+  .dot.is-p1   { border-color: rgba(78,205,196,.3); }
+  .dot.is-p2   { border-color: rgba(255,107,107,.3); }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .whiteboard-hint { font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: 6px; padding: 0 24px 10px; width: 100%; max-width: 860px; }
+  @media (max-width: 600px) {
+    .card { padding: 24px 20px; }
+    .question-text { font-size: 1.2rem; }
+    .options-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📐 Year 5 Area — Whiteboard Review</h1>
+    <div class="meta" id="headerMeta">30 questions · 10 topics · 3 rounds each</div>
+  </div>
+  <div class="meta" id="topicTag" style="text-align:right; max-width:240px; line-height:1.4;"></div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>Progress</span>
+    <span id="progressText">1 of 30</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:3.3%"></div></div>
+</div>
+
+<main>
+  <div class="card">
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div class="q-badge">
+        <div class="q-num" id="qNum">1</div>
+        <div>
+          <div class="q-topic" id="qTopic"></div>
+          <div class="q-skill" id="qSkill"></div>
+        </div>
+      </div>
+      <div class="sub-badge" id="subBadge"></div>
+    </div>
+    <div class="question-text" id="questionText"></div>
+    <div class="visual-aid" id="visualAid" style="display:none"></div>
+    <div class="options-grid" id="optionsGrid" style="display:none"></div>
+    <div class="answer-box" id="answerBox">
+      <div class="answer-label">✓ Answer</div>
+      <div class="answer-text" id="answerText"></div>
+    </div>
+    <div class="teacher-note" id="teacherNote"></div>
+  </div>
+</main>
+
+<div class="whiteboard-hint">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+  Students write answers on mini whiteboards — reveal answer to check
+</div>
+
+<div class="controls">
+  <div class="btn-group">
+    <button class="btn-prev" id="btnPrev" onclick="navigate(-1)">← Prev</button>
+    <button class="btn-next" id="btnNext" onclick="navigate(1)">Next →</button>
+  </div>
+  <div class="q-counter" id="qCounter">Q1 / 30</div>
+  <div class="btn-group">
+    <button class="btn-note" id="btnNote" onclick="toggleNote()">💡 Teacher Tip</button>
+    <button class="btn-answer" id="btnAnswer" onclick="toggleAnswer()">Show Answer</button>
+  </div>
+</div>
+
+<div class="overview-bar" id="overviewBar"></div>
+
+<script>
+// Helper: build a rectangle SVG diagram with length on top and width rotated on the left
+function rectDiagram(lengthLabel, widthLabel, rectW, rectH, label, hint) {
+  return `
+    <div style="display:flex; align-items:center; gap:0;">
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; margin-right:10px; min-height:${rectH}px; font-weight:700; color:var(--accent); font-size:.85rem;">
+        <span>↑</span>
+        <span style="writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap;">${widthLabel}</span>
+        <span>↓</span>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+        <div style="font-weight:700; color:var(--accent); font-size:.9rem;">← ${lengthLabel} →</div>
+        <div style="width:${rectW}px; height:${rectH}px; border:3px solid var(--accent2); background:rgba(78,205,196,.1); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--accent2); font-size:.9rem;">${label}</div>
+      </div>
+    </div>
+    ${hint ? `<div style="font-size:.85rem; color:var(--muted); max-width:200px; line-height:1.6;">${hint}</div>` : ''}
+  `;
+}
+
+const questions = [
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 1 — Record areas in ha and km²
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Record areas using square kilometres and hectares",
+    subType: "main",
+    question: "A farmer's paddock is 500 m long and 400 m wide.\nWhat is its area in hectares?",
+    visual: rectDiagram("500 m","400 m",140,90,"Paddock","Hint: 1 ha = 10 000 m²<br>Write answer in <strong style='color:var(--accent)'>ha</strong>"),
+    answer: "500 × 400 = 200 000 m²<br>200 000 ÷ 10 000 = <strong>20 ha</strong>",
+    note: "Watch for students writing 200 000 ha — forgetting to convert. Divide by 10 000 to get hectares."
+  },
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Record areas using square kilometres and hectares",
+    subType: "p1",
+    question: "A park is 300 m long and 200 m wide.\nWhat is its area? Write your answer in hectares.",
+    visual: rectDiagram("300 m","200 m",120,80,"Park",""),
+    answer: "300 × 200 = 60 000 m²<br>60 000 ÷ 10 000 = <strong>6 ha</strong>",
+    note: "Same process as the main question but smaller numbers — good confidence builder."
+  },
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Record areas using square kilometres and hectares",
+    subType: "p2",
+    question: "A nature reserve is 4 km long and 3 km wide.\nWhat is its area? Write your answer in square kilometres.",
+    visual: rectDiagram("4 km","3 km",120,80,"Reserve",""),
+    answer: "4 × 3 = <strong>12 km²</strong>",
+    note: "This tests recording in km² rather than ha — both units appear on the test."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 2 — 1 ha = 10 000 m²
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Equate one hectare to 10 000 m²",
+    subType: "main",
+    question: "How many square metres are in 3.5 hectares?",
+    options: ["3 500 m²", "35 000 m²", "350 000 m²", "3 500 000 m²"],
+    answer: "<strong>35 000 m²</strong><br>(3.5 × 10 000 = 35 000)",
+    note: "Students often move the decimal the wrong way. Ask: are we converting to bigger or smaller units?"
+  },
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Equate one hectare to 10 000 m²",
+    subType: "p1",
+    question: "A school oval has an area of 20 000 m².\nHow many hectares is that?",
+    options: ["0.2 ha", "2 ha", "20 ha", "200 ha"],
+    answer: "<strong>2 ha</strong><br>(20 000 ÷ 10 000 = 2)",
+    note: "Dividing to convert m² → ha. Reinforce: going from smaller to bigger unit means we divide."
+  },
+  {
+    topic: "Hectares & Square Kilometres",
+    skill: "Equate one hectare to 10 000 m²",
+    subType: "p2",
+    question: "True or False?\n1 hectare = the area of a square with sides 100 m × 100 m.\nExplain your answer.",
+    answer: "<strong>True.</strong><br>100 m × 100 m = 10 000 m² = 1 hectare.",
+    note: "This is directly tested in Q2 of the assessment. Students should be able to explain the 100 m × 100 m connection."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 3 — When to use ha vs km²
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Identify situations where km² and ha are used",
+    subType: "main",
+    question: "Write ONE thing you would measure in hectares\nand ONE thing you would measure in square kilometres.",
+    answer: "Hectares: farm, golf course, school oval, park<br>Square kilometres: suburb, national park, state, country",
+    note: "No single right answer — encourage justification. Great for a quick class share."
+  },
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Identify situations where km² and ha are used",
+    subType: "p1",
+    question: "Which unit would you use to measure the size of the Sydney CBD?\nWould it be hectares or square kilometres? Why?",
+    options: ["Square millimetres", "Square metres", "Hectares", "Square kilometres"],
+    answer: "<strong>Hectares</strong> (or square kilometres — both are reasonable)<br>The CBD is a few km² but hectares gives a more useful number (Sydney CBD ≈ 680 ha).",
+    note: "Both ha and km² are acceptable with good reasoning — focus on whether students can justify their choice."
+  },
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Identify situations where km² and ha are used",
+    subType: "p2",
+    question: "Sort these into the correct unit column on your whiteboard:\n🏟 Sports stadium   🗺 New South Wales   🌳 Botanic Gardens   🌏 Australia",
+    answer: "<strong>Hectares:</strong> Sports stadium, Botanic Gardens<br><strong>Square kilometres:</strong> New South Wales, Australia",
+    note: "Sorting activity — quick to assess at a glance. Discuss any disagreements as a class."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 4 — Need for units larger than m²
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Recognise the need for formal units larger than the square metre",
+    subType: "main",
+    question: "Which unit is best for measuring the area of Tasmania?\nA) square millimetres   B) square centimetres\nC) square metres          D) square kilometres",
+    options: ["Square millimetres", "Square centimetres", "Square metres", "Square kilometres"],
+    answer: "<strong>Square kilometres</strong><br>Tasmania is about 68 000 km² — square metres would give an impractically huge number.",
+    note: "Mirrors Q4 of the assessment exactly. Key reasoning: use the unit that gives a sensible-sized number."
+  },
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Recognise the need for formal units larger than the square metre",
+    subType: "p1",
+    question: "Why wouldn't we use square metres to measure the area of a farm?\nWrite your reason on your whiteboard.",
+    answer: "Square metres would give a very large, hard-to-work-with number.\nHectares are much more practical for farm-sized areas.",
+    note: "Reasoning question — look for students connecting unit size to practical usefulness."
+  },
+  {
+    topic: "Choosing the Right Unit",
+    skill: "Recognise the need for formal units larger than the square metre",
+    subType: "p2",
+    question: "Which unit is best for measuring the area of a classroom floor?\nA) square kilometres   B) hectares\nC) square metres        D) square centimetres",
+    options: ["Square kilometres", "Hectares", "Square metres", "Square centimetres"],
+    answer: "<strong>Square metres</strong><br>A classroom is roughly 50–80 m² — a sensible number in this unit.",
+    note: "Contrast with Tasmania question — reinforces that different contexts need different units."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 5 — Same perimeter, different area
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Same Perimeter, Different Area",
+    skill: "Investigate rectangles with the same perimeter",
+    subType: "main",
+    question: "Both rectangles have a perimeter of 20 cm.\nFind the area of each. Which has the bigger area?",
+    visual: rectDiagram("8 cm","2 cm",120,36,"Rect A","") +
+            rectDiagram("6 cm","4 cm",90,60,"Rect B",""),
+    answer: "Rect A: 8 × 2 = <strong>16 cm²</strong><br>Rect B: 6 × 4 = <strong>24 cm²</strong><br>Rectangle B has the bigger area.",
+    note: "Key concept: same perimeter ≠ same area. Ask: which shape is more square-like?"
+  },
+  {
+    topic: "Same Perimeter, Different Area",
+    skill: "Investigate rectangles with the same perimeter",
+    subType: "p1",
+    question: "Both rectangles have a perimeter of 24 cm.\nRect C is 10 cm × 2 cm. Rect D is 7 cm × 5 cm.\nWhich has the larger area? How much larger?",
+    answer: "Rect C: 10 × 2 = <strong>20 cm²</strong><br>Rect D: 7 × 5 = <strong>35 cm²</strong><br>Rect D is 15 cm² larger.",
+    note: "Students must check both perimeters first: C = 10+2+10+2 = 24 ✓  D = 7+5+7+5 = 24 ✓"
+  },
+  {
+    topic: "Same Perimeter, Different Area",
+    skill: "Investigate rectangles with the same perimeter",
+    subType: "p2",
+    question: "Can two rectangles with the same perimeter have different areas?\nWrite YES or NO and give an example to prove it.",
+    answer: "<strong>YES.</strong><br>E.g. both have perimeter 12 cm:<br>5 × 1 = 5 cm²  vs  4 × 2 = 8 cm² vs  3 × 3 = 9 cm²",
+    note: "Open-ended — any valid example accepted. The square always has the maximum area for a given perimeter."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 6 — Same area, different dimensions
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Same Area, Different Dimensions",
+    skill: "Recognise rectangles with same area may have different dimensions",
+    subType: "main",
+    question: "List THREE different rectangles that each have an area of 24 cm².\nWrite length × width for each.",
+    answer: "Any three of:<br>24×1, 12×2, 8×3, 6×4<br>(all = <strong>24 cm²</strong>)",
+    note: "Students often only find one. Prompt: 'Can you find a more square-shaped one?' Discuss factor pairs."
+  },
+  {
+    topic: "Same Area, Different Dimensions",
+    skill: "Recognise rectangles with same area may have different dimensions",
+    subType: "p1",
+    question: "A rectangle has an area of 36 cm².\nWrite TWO different sets of dimensions it could have.",
+    answer: "Any two of:<br>36×1, 18×2, 12×3, 9×4, 6×6<br>(all = <strong>36 cm²</strong>)",
+    note: "6 × 6 is a valid rectangle (square) — worth pointing out if students miss it."
+  },
+  {
+    topic: "Same Area, Different Dimensions",
+    skill: "Recognise rectangles with same area may have different dimensions",
+    subType: "p2",
+    question: "True or False?\nIf two rectangles have the same area, they must also have the same perimeter.",
+    answer: "<strong>False.</strong><br>E.g. 6×4 = 24 cm², perimeter = 20 cm<br>12×2 = 24 cm², perimeter = 28 cm<br>Same area, different perimeters!",
+    note: "This ties topics 5 and 6 together — great to discuss as a pair."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 7 — Calculating rectangle areas
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Calculating Rectangle Area",
+    skill: "Calculate areas in cm², m² and km²",
+    subType: "main",
+    question: "Calculate the area of this rectangle.",
+    visual: rectDiagram("9 m","6 m",130,70,"?","Write your answer with correct units."),
+    answer: "9 × 6 = <strong>54 m²</strong>",
+    note: "Check students write m² not just 54. Units are always tested!"
+  },
+  {
+    topic: "Calculating Rectangle Area",
+    skill: "Calculate areas in cm², m² and km²",
+    subType: "p1",
+    question: "Calculate the area of this rectangle.",
+    visual: rectDiagram("7 cm","5 cm",110,70,"?","Write your answer with correct units."),
+    answer: "7 × 5 = <strong>35 cm²</strong>",
+    note: "Straightforward calculation — quick check that students include cm² in their answer."
+  },
+  {
+    topic: "Calculating Rectangle Area",
+    skill: "Calculate areas in cm², m² and km²",
+    subType: "p2",
+    question: "A rectangular swimming pool is 25 m long and 10 m wide.\nWhat is the area of the pool's surface?",
+    visual: rectDiagram("25 m","10 m",150,65,"Pool",""),
+    answer: "25 × 10 = <strong>250 m²</strong>",
+    note: "Real-world context — good to discuss why area matters here (tiles, covers, etc.)"
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 8 — Area formula in words
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Area Formula",
+    skill: "Record the method for finding area of any rectangle",
+    subType: "main",
+    question: "Write the rule for finding the area of a rectangle.\nChoose the correct one.",
+    options: ["Length + Width", "Length − Width", "Length × Width", "Length ÷ Width"],
+    answer: "<strong>Area = Length × Width</strong>",
+    note: "Common error: students write Length + Width (that's perimeter). Reinforce the difference."
+  },
+  {
+    topic: "Area Formula",
+    skill: "Record the method for finding area of any rectangle",
+    subType: "p1",
+    question: "Write the area formula using letters:\nA = __ × __",
+    answer: "<strong>A = l × w</strong>  (Area = length × width)",
+    note: "Using symbols instead of words — students need to know both forms for the test."
+  },
+  {
+    topic: "Area Formula",
+    skill: "Record the method for finding area of any rectangle",
+    subType: "p2",
+    question: "Sam says: 'To find area I add the length and the width.'\nIs Sam correct? If not, write the correct rule.",
+    answer: "<strong>No, Sam is wrong.</strong><br>Area = Length × Width (multiply, not add).<br>Adding gives the perimeter of two sides, not the area.",
+    note: "Explicitly addresses the most common misconception. Great for discussion."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 9 — Number sentences for area
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Area Number Sentences",
+    skill: "Establish relationship between length, width and area",
+    subType: "main",
+    question: "A rectangle is 12 cm long and 5 cm wide.\nWrite the number sentence to find the area.",
+    answer: "<strong>12 cm × 5 cm = 60 cm²</strong>",
+    note: "Watch for: 12 + 5 = 17 (perimeter thinking) or missing cm². Both are common errors."
+  },
+  {
+    topic: "Area Number Sentences",
+    skill: "Establish relationship between length, width and area",
+    subType: "p1",
+    question: "A rectangle has an area of 48 m².\nIts width is 6 m. What is its length?\nWrite a number sentence to show your thinking.",
+    answer: "48 ÷ 6 = <strong>8 m</strong><br>(Area ÷ width = length)",
+    note: "Reverse the formula — finding a missing dimension. Mirrors test Q9 style but deeper."
+  },
+  {
+    topic: "Area Number Sentences",
+    skill: "Establish relationship between length, width and area",
+    subType: "p2",
+    question: "Which number sentence gives the area of a rectangle 8 m × 3 m?",
+    options: ["8 m + 3 m = 11 m", "8 m × 3 m = 24 m²", "(2 × 8 m) + (2 × 3 m) = 22 m", "8 m + 8 m + 3 m + 3 m = 22 m"],
+    answer: "<strong>8 m × 3 m = 24 m²</strong>",
+    note: "The other options calculate perimeter in different ways — good discussion about the difference."
+  },
+
+  /* ══════════════════════════════════════════════════════
+     TOPIC 10 — Square units / same unit on both sides
+  ══════════════════════════════════════════════════════ */
+  {
+    topic: "Square Units",
+    skill: "Recognise importance of same units on both sides",
+    subType: "main",
+    question: "Jake says the length is 4 cm and the width is 30 mm.\nHe calculates: 4 × 30 = 120.\nWhat is wrong, and what is the correct area?",
+    answer: "The units are different (cm and mm).<br>Convert first: 30 mm = 3 cm<br>Area = 4 × 3 = <strong>12 cm²</strong>",
+    note: "Directly mirrors Q10 of the assessment. Mixed units is the trap."
+  },
+  {
+    topic: "Square Units",
+    skill: "Recognise importance of same units on both sides",
+    subType: "p1",
+    question: "A rectangle is 2 m wide and 150 cm long.\nConvert so both sides use the same unit, then find the area.",
+    answer: "Convert: 150 cm = 1.5 m<br>Area = 2 × 1.5 = <strong>3 m²</strong><br>OR: 2 m = 200 cm → 200 × 150 = <strong>30 000 cm²</strong>",
+    note: "Either conversion is valid — accept both. Highlight that the answer looks very different depending on units chosen."
+  },
+  {
+    topic: "Square Units",
+    skill: "Recognise importance of same units on both sides",
+    subType: "p2",
+    question: "Why do both sides of a rectangle need to be in the SAME unit before we calculate area?\nWrite your reason.",
+    answer: "Because area is measured in <strong>square units</strong> (e.g. cm²).<br>If sides are in different units, the square unit has no meaning — you'd be multiplying apples by oranges!",
+    note: "Conceptual understanding question. Look for students mentioning 'square units' in their explanation."
+  }
+
+];
+
+// ── Flat index: each question gets a sequential number 1–30
+let current = 0;
+let answerVisible = false;
+let noteVisible = false;
+let visited = new Set();
+
+const TOTAL = questions.length;
+
+function subBadgeInfo(type) {
+  if (type === 'main') return { cls: 'main', label: '★ Main Question' };
+  if (type === 'p1')   return { cls: 'p1',   label: '▸ Practice 1' };
+  return                      { cls: 'p2',   label: '▸ Practice 2' };
+}
+
+function render(idx) {
+  const q = questions[idx];
+  answerVisible = false;
+  noteVisible = false;
+
+  // Topic number (1–10, each topic = 3 questions)
+  const topicIdx = Math.floor(idx / 3) + 1;
+  document.getElementById('qNum').textContent = topicIdx;
+  document.getElementById('qTopic').textContent = q.topic;
+  document.getElementById('qSkill').textContent = q.skill;
+  document.getElementById('topicTag').textContent = q.topic;
+
+  const sb = subBadgeInfo(q.subType);
+  const badge = document.getElementById('subBadge');
+  badge.className = 'sub-badge ' + sb.cls;
+  badge.textContent = sb.label;
+
+  document.getElementById('questionText').textContent = q.question;
+
+  // Visual
+  const va = document.getElementById('visualAid');
+  if (q.visual) { va.innerHTML = q.visual; va.style.display = 'flex'; }
+  else { va.style.display = 'none'; }
+
+  // Options
+  const og = document.getElementById('optionsGrid');
+  if (q.options) {
+    og.innerHTML = q.options.map(o => `<div class="option">${o}</div>`).join('');
+    og.style.display = 'grid';
+  } else { og.style.display = 'none'; }
+
+  document.getElementById('answerBox').classList.remove('show');
+  document.getElementById('answerText').innerHTML = q.answer;
+
+  const tn = document.getElementById('teacherNote');
+  tn.classList.remove('show');
+  tn.innerHTML = `<strong>Teacher tip:</strong> ${q.note}`;
+
+  document.getElementById('btnAnswer').textContent = 'Show Answer';
+  document.getElementById('btnNote').textContent = '💡 Teacher Tip';
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === TOTAL - 1;
+
+  const pct = ((idx + 1) / TOTAL) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${idx + 1} of ${TOTAL}`;
+  document.getElementById('qCounter').textContent = `Q${idx + 1} / ${TOTAL}`;
+
+  updateDots(idx);
+  visited.add(idx);
+}
+
+function toggleAnswer() {
+  answerVisible = !answerVisible;
+  document.getElementById('answerBox').classList.toggle('show', answerVisible);
+  document.getElementById('btnAnswer').textContent = answerVisible ? 'Hide Answer' : 'Show Answer';
+}
+
+function toggleNote() {
+  noteVisible = !noteVisible;
+  document.getElementById('teacherNote').classList.toggle('show', noteVisible);
+  document.getElementById('btnNote').textContent = noteVisible ? '✕ Hide Tip' : '💡 Teacher Tip';
+}
+
+function navigate(dir) {
+  current = Math.max(0, Math.min(TOTAL - 1, current + dir));
+  render(current);
+}
+
+function buildDots() {
+  const bar = document.getElementById('overviewBar');
+  const typeClass = ['is-main','is-p1','is-p2'];
+  bar.innerHTML = questions.map((q, i) => {
+    const topicNum = Math.floor(i / 3) + 1;
+    const sub = i % 3;
+    const label = sub === 0 ? topicNum : (sub === 1 ? topicNum + 'a' : topicNum + 'b');
+    return `<div class="dot ${typeClass[sub]}" id="dot${i}" onclick="jumpTo(${i})" title="${q.topic} — ${q.subType === 'main' ? 'Main' : 'Practice ' + sub}">${label}</div>`;
+  }).join('');
+}
+
+function updateDots(active) {
+  questions.forEach((_, i) => {
+    const d = document.getElementById('dot' + i);
+    d.classList.toggle('active', i === active);
+    d.classList.toggle('visited', visited.has(i) && i !== active);
+  });
+}
+
+function jumpTo(idx) {
+  current = idx;
+  render(idx);
+}
+
+buildDots();
+render(0);
+</script>
+</body>
+</html>
